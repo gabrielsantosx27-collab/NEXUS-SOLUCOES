@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cred Fácil | Soluções de Crédito</title>
+<style>
+:root{
+ --blue:#082b59;
+ --blue2:#1056a5;
+ --gold:#e8b84c;
+ --light:#f4f7fc;
+ --dark:#14243b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--light);
+ color:var(--dark);
+}
+header{
+ background:linear-gradient(120deg,#061d3c,#104d91);
+ color:white;
+ padding:18px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.logo-icon{
+ width:48px;height:48px;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ display:grid;place-items:center;
+ color:var(--gold);
+ font-size:25px;
+}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.top-button{
+ background:var(--gold);
+ color:#172b44;
+ padding:12px 17px;
+ border-radius:25px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hero{
+ min-height:470px;
+ background:
+ linear-gradient(90deg,rgba(4,25,54,.96),rgba(4,35,73,.72)),
+ url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=85');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ padding:65px 7%;
+ color:white;
+}
+.hero-content{max-width:650px}
+.hero small{
+ color:var(--gold);
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.hero h1{
+ font-size:clamp(35px,6vw,58px);
+ margin:18px 0;
+ line-height:1.08;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:17px;line-height:1.7;color:#e2eafa}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ display:inline-block;
+ text-decoration:none;
+ padding:15px 23px;
+ border-radius:9px;
+ font-weight:bold;
+}
+.btn-gold{background:var(--gold);color:#172b44}
+.btn-outline{border:1px solid white;color:white}
+.section{padding:65px 6%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title small{color:var(--blue2);font-weight:bold;letter-spacing:2px}
+.section-title h2{font-size:32px;color:var(--blue);margin:12px 0}
+.section-title p{color:#68758a;line-height:1.6}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+.card{
+ background:white;
+ padding:25px 22px;
+ border-radius:15px;
+ box-shadow:0 5px 22px #102c5010;
+ border:1px solid #e8edf5;
+ transition:.2s;
+ display:flex;
+ flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #102c5020}
+.card-icon{
+ width:55px;height:55px;
+ background:#eaf2ff;
+ border-radius:13px;
+ display:grid;place-items:center;
+ font-size:27px;
+ margin-bottom:18px;
+}
+.card h3{color:var(--blue);font-size:19px;margin-bottom:10px}
+.card p{color:#718096;font-size:14px;line-height:1.6;flex:1}
+.card a{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ background:#0b995c;
+ color:white;
+ text-decoration:none;
+ padding:12px;
+ border-radius:8px;
+ font-size:14px;
+ font-weight:bold;
+}
+.card a:hover{background:#087b49}
+.feature{
+ background:#082b59;
+ color:white;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;
+ padding:42px 7%;
+ text-align:center;
+}
+.feature strong{display:block;color:var(--gold);font-size:24px;margin-bottom:9px}
+.feature p{font-size:14px;color:#d5e2f4;line-height:1.5}
+.about{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:40px;
+ align-items:center;
+}
+.about-image{
+ min-height:310px;
+ border-radius:18px;
+ background:linear-gradient(140deg,#0a3266,#1d68b7);
+ display:grid;place-items:center;
+ color:white;text-align:center;padding:25px;
+}
+.about-image .symbol{font-size:75px;color:var(--gold)}
+.about h2{font-size:32px;color:var(--blue);margin-bottom:18px}
+.about p{color:#68758a;line-height:1.8;margin-bottom:14px}
+.about ul{list-style:none;line-height:2.2;color:#344a65}
+.about li:before{content:"✓ ";color:#0b995c;font-weight:bold}
+.simulator{
+ max-width:650px;
+ margin:auto;
+ background:white;
+ padding:30px;
+ border-radius:17px;
+ box-shadow:0 8px 30px #102c5012;
+}
+.simulator label{display:block;margin:16px 0 7px;font-weight:bold;color:var(--blue)}
+.simulator input,.simulator select{
+ width:100%;padding:14px;
+ border:1px solid #d8e0eb;
+ border-radius:8px;font-size:16px;
+}
+.simulator button{
+ width:100%;padding:15px;margin-top:20px;
+ border:0;border-radius:8px;
+ background:#0b995c;color:white;
+ font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+.notice{
+ background:#fff7e5;
+ border-left:4px solid var(--gold);
+ padding:17px;
+ border-radius:8px;
+ margin-top:22px;
+ color:#66532b;
+ font-size:13px;line-height:1.6;
+}
+.contact{
+ background:linear-gradient(120deg,#082b59,#1056a5);
+ color:white;text-align:center;padding:65px 20px;
+}
+.contact h2{font-size:32px;margin-bottom:15px}
+.contact p{margin-bottom:25px;color:#e1ebfa;line-height:1.6}
+footer{
+ background:#061a34;color:#c6d3e5;
+ padding:30px 6%;text-align:center;
+ font-size:13px;line-height:1.9;
+}
+footer strong{color:var(--gold)}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .hero{padding:55px 6%}
+ .section{padding:48px 5%}
+ .hero-buttons{flex-direction:column}
+ .hero-buttons a{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <div class="logo-icon">R$</div>
+  <div>CRED <span>FÁCIL</span></div>
+ </div>
+ <nav>
+  <a href="#inicio">Início</a>
+  <a href="#emprestimos">Empréstimos</a>
+  <a href="#sobre">Sobre nós</a>
+  <a href="#simulacao">Simulação</a>
+ </nav>
+ <a class="top-button" href="https://wa.me/5564993193227">WhatsApp</a>
+</header>
+
+<section class="hero" id="inicio">
+ <div class="hero-content">
+  <small>SOLUÇÕES DE CRÉDITO</small>
+  <h1>Seu próximo passo começa com a <span>Cred Fácil!</span></h1>
+  <p>
+   Conheça opções de crédito para diferentes necessidades.
+   Atendimento personalizado, orientação e praticidade
+   para encontrar uma alternativa adequada ao seu perfil.
+  </p>
+  <div class="hero-buttons">
+   <a class="btn btn-gold" href="#emprestimos">VER OPÇÕES DE CRÉDITO</a>
+   <a class="btn btn-outline" href="https://wa.me/5564993193227">FALAR COM ATENDENTE</a>
+  </div>
+ </div>
+</section>
+
+<section class="feature">
+ <div><strong>Atendimento</strong><p>Conversa direta pelo WhatsApp</p></div>
+ <div><strong>Várias opções</strong><p>Modalidades para diferentes perfis</p></div>
+ <div><strong>Transparência</strong><p>Informações sobre condições e custos</p></div>
+</section>
+
+<section class="section" id="emprestimos">
+ <div class="section-title">
+  <small>ENCONTRE SUA OPÇÃO</small>
+  <h2>Modalidades de Crédito</h2>
+  <p>Escolha uma opção e consulte as condições disponíveis para o seu perfil.</p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card">
+   <div class="card-icon">💼</div>
+   <h3>Empréstimo CLT</h3>
+   <p>Consulte alternativas de crédito para trabalhadores com carteira assinada.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Tenho%20interesse%20em%20empr%C3%A9stimo%20CLT.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🏦</div>
+   <h3>Consignado INSS</h3>
+   <p>Opções para aposentados e pensionistas, conforme margem e regras vigentes.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20cr%C3%A9dito%20consignado%20INSS.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">💰</div>
+   <h3>Antecipação FGTS</h3>
+   <p>Consulte a possibilidade de antecipar parcelas do saque-aniversário FGTS.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20antecipa%C3%A7%C3%A3o%20FGTS.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">👨‍💼</div>
+   <h3>Servidor Público</h3>
+   <p>Consulte modalidades consignadas para servidores, conforme convênio e elegibilidade.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cr%C3%A9dito%20para%20servidor%20p%C3%BAblico.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">💳</div>
+   <h3>Empréstimo Pessoal</h3>
+   <p>Consulte opções de crédito pessoal e condições de pagamento.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20empr%C3%A9stimo%20pessoal.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📈</div>
+   <h3>Autônomos</h3>
+   <p>Alternativas de crédito para profissionais autônomos, sujeitas à análise.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Sou%20aut%C3%B4nomo%20e%20quero%20consultar%20cr%C3%A9dito.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🔑</div>
+   <h3>Crédito com Veículo</h3>
+   <p>Consulte empréstimos com garantia de veículo, conforme avaliação e regras.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20cr%C3%A9dito%20com%20garantia%20de%20ve%C3%ADculo.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🏠</div>
+   <h3>Crédito com Imóvel</h3>
+   <p>Conheça possibilidades de crédito com garantia de imóvel.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20cr%C3%A9dito%20com%20garantia%20de%20im%C3%B3vel.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🏢</div>
+   <h3>Crédito Empresarial</h3>
+   <p>Soluções para empresas e empreendedores que buscam recursos para seus negócios.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20cr%C3%A9dito%20empresarial.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📅</div>
+   <h3>Antecipação do 13º</h3>
+   <p>Consulte opções de antecipação de décimo terceiro salário.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Tenho%20interesse%20em%20antecipa%C3%A7%C3%A3o%20do%2013%C2%BA.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">📋</div>
+   <h3>Crédito para Negativados</h3>
+   <p>Consulte alternativas disponíveis para quem possui restrições no CPF. Sujeito à análise.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20op%C3%A7%C3%B5es%20de%20cr%C3%A9dito%20mesmo%20com%20restri%C3%A7%C3%A3o.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🏛️</div>
+   <h3>Consignado Privado</h3>
+   <p>Consulte crédito consignado para trabalhadores do setor privado, conforme disponibilidade.</p>
+   <a href="https://wa.me/5564993193227?text=Ol%C3%A1!%20Quero%20consultar%20consignado%20privado.">CHAMAR NO WHATSAPP</a>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="sobre" style="background:white">
+ <div class="about">
+  <div class="about-image">
+   <div>
+    <div class="symbol">◉</div>
+    <h2 style="color:white">CRED <span style="color:#e8b84c">FÁCIL</span></h2>
+    <p style="color:#dceaff">Soluções de crédito e atendimento</p>
+   </div>
+  </div>
+  <div>
+   <h2>Sobre a Cred Fácil</h2>
+   <p>
+    A Cred Fácil tem como objetivo aproximar pessoas de
+    alternativas de crédito, oferecendo atendimento
+    acessível e orientação para quem deseja conhecer
+    possibilidades de financiamento e empréstimo.
+   </p>
+   <p>
+    Nosso atendimento busca entender cada necessidade,
+    apresentar informações com clareza e ajudar o cliente
+    a consultar as opções disponíveis junto às instituições
+    financeiras parceiras, quando aplicável.
+   </p>
+   <ul>
+    <li>Atendimento pelo WhatsApp</li>
+    <li>Consulta de diferentes modalidades</li>
+    <li>Orientação sobre condições de crédito</li>
+    <li>Transparência durante o atendimento</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="simulacao">
+ <div class="section-title">
+  <small>FAÇA SUA CONSULTA</small>
+  <h2>Solicite uma Simulação</h2>
+  <p>Preencha os dados básicos e envie sua solicitação pelo WhatsApp.</p>
+ </div>
+
+ <div class="simulator">
+  <label for="tipo">Modalidade desejada</label>
+  <select id="tipo">
+   <option>Empréstimo CLT</option>
+   <option>Consignado INSS</option>
+   <option>Antecipação FGTS</option>
+   <option>Servidor Público</option>
+   <option>Empréstimo Pessoal</option>
+   <option>Autônomo</option>
+   <option>Crédito com Veículo</option>
+   <option>Crédito com Imóvel</option>
+   <option>Crédito Empresarial</option>
+   <option>Antecipação do 13º</option>
+   <option>Crédito para Negativados</option>
+   <option>Consignado Privado</option>
+  </select>
+
+  <label for="valor">Valor desejado (R$)</label>
+  <input id="valor" type="number" min="1" placeholder="Ex: 5000">
+
+  <label for="parcelas">Quantidade de parcelas desejada</label>
+  <select id="parcelas">
+   <option>12</option>
+   <option>18</option>
+   <option>24</option>
+   <option>36</option>
+   <option>48</option>
+   <option>60</option>
+   <option>72</option>
+   <option>84</option>
+  </select>
+
+  <button onclick="enviarSimulacao()">ENVIAR SOLICITAÇÃO PELO WHATSAPP</button>
+
+  <div class="notice">
+   Esta ferramenta registra uma solicitação de consulta,
+   não representa aprovação ou oferta de crédito.
+   Valores de parcelas, juros, CET e condições só poderão
+   ser informados após consulta à instituição responsável.
+  </div>
+ </div>
+</section>
+
+<section class="contact">
+ <h2>Vamos encontrar uma opção para você?</h2>
+ <p>Entre em contato com a Cred Fácil e consulte as modalidades disponíveis.</p>
+ <a class="btn btn-gold" href="https://wa.me/5564993193227">
+  FALAR AGORA PELO WHATSAPP
+ </a>
+ <p style="margin-top:22px;font-weight:bold">📱 (64) 99319-3227</p>
+</section>
+
+<footer>
+ <div class="logo" style="justify-content:center;margin-bottom:15px">
+  <div class="logo-icon">R$</div>
+  <div>CRED <span>FÁCIL</span></div>
+ </div>
+ <p>© 2026 Cred Fácil - Todos os direitos reservados.</p>
+ <p>As modalidades dependem de disponibilidade, análise de crédito e critérios da instituição financeira responsável.</p>
+ <p>Antes de contratar, confira as taxas de juros, o Custo Efetivo Total (CET), os prazos e as condições do contrato.</p>
+</footer>
+
+<script>
+function enviarSimulacao(){
+ const tipo=document.getElementById('tipo').value;
+ const valor=document.getElementById('valor').value;
+ const parcelas=document.getElementById('parcelas').value;
+
+ if(!valor || Number(valor)<=0){
+  alert('Informe um valor válido para consultar.');
+  return;
+ }
+
+ const mensagem=
+ 'Olá! Vim pelo site da Cred Fácil e gostaria de solicitar uma consulta.\n\n'+
+ 'Modalidade: '+tipo+'\n'+
+ 'Valor desejado: R$ '+Number(valor).toLocaleString('pt-BR')+'\n'+
+ 'Parcelas desejadas: '+parcelas+'\n\n'+
+ 'Gostaria de conhecer as condições disponíveis.';
+
+ window.open(
+  'https://wa.me/5564993193227?text='+encodeURIComponent(mensagem),
+  '_blank'
+ );
+}
+</script>
+
+</body>
+</html>
